@@ -1,8 +1,9 @@
 // /contact/ (2026-11-24 design). Korean text is the original text of the old page in scripts/build-site.mjs.
-// Mail addresses and subject lines are unchanged; the English build swaps the subject lines by exact string.
+// Mail addresses are unchanged; the subject labels come from ../mail.mjs.
 import { esc, lines, section } from '../ui.mjs';
 import { heroTwoLine } from '../small.mjs';
 import { assetVersion } from '../shell.mjs';
+import { subject } from '../mail.mjs';
 
 const arrow = '<span class="btn-arrow" aria-hidden="true">↗</span>';
 const copyButton = (address, label) => `<button type="button" class="btn btn--ghost" data-copy-email="${address}">${label}</button>`;
@@ -13,15 +14,15 @@ const ways = [
     title: '함께 만들고 싶어요.',
     body: '기관·연구 협업, 현장 적용과 제품 파트너십',
     address: 'hello@sportique.biz',
-    gmail: 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40sportique.biz&amp;su=SportiQue%20협업%20문의',
-    mailto: 'mailto:hello@sportique.biz?subject=SportiQue%20협업%20문의',
+    gmail: `https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40sportique.biz&amp;su=${subject('partnership')}`,
+    mailto: `mailto:hello@sportique.biz?subject=${subject('partnership')}`,
   },
   {
     title: '제품을 사용하고 있어요.',
     body: 'UniQdata · UniQLab · Bodab 이용 문의',
     address: 'support@sportique.biz',
-    gmail: 'https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40sportique.biz&amp;su=SportiQue%20제품%20이용%20문의',
-    mailto: 'mailto:support@sportique.biz?subject=SportiQue%20제품%20이용%20문의',
+    gmail: `https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40sportique.biz&amp;su=${subject('support')}`,
+    mailto: `mailto:support@sportique.biz?subject=${subject('support')}`,
   },
 ];
 
