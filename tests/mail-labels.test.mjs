@@ -6,10 +6,10 @@ import { read, block, count, koreanFiles, englishFiles, fileOf } from './support
 const ko = '%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20%EC%8A%A4%ED%8F%AC%ED%8B%B0%ED%81%90%20';
 const en = '%5BWebsite%5D%20SportiQue%20';
 const ask = '%EB%AC%B8%EC%9D%98';
-// null: no subject. The founder's own address has none, and no English label was given for the institution link.
+// null: no subject. Only the founder's own address has none.
 const places = {
   '': { footer: ko + ask, 'contact/': [`${ko}%ED%98%91%EC%97%85%20${ask}`, `${ko}%EC%A0%9C%ED%92%88%20%EC%9D%B4%EC%9A%A9%20${ask}`], 'institutions/': [`${ko}%EA%B8%B0%EA%B4%80%20%EA%B3%84%EC%A0%95%20${ask}`], 'founder/': [null] },
-  'en/': { footer: `${en}inquiry`, 'contact/': [`${en}partnership%20inquiry`, `${en}product%20support`], 'institutions/': [null], 'founder/': [null] },
+  'en/': { footer: `${en}inquiry`, 'contact/': [`${en}partnership%20inquiry`, `${en}product%20support`], 'institutions/': [`${en}institution%20account%20inquiry`], 'founder/': [null] },
 };
 const labels = html => [...html.matchAll(/href="mailto:[^"?]+(?:\?subject=([^"]*))?"/g)].map(match => match[1] ?? null);
 
