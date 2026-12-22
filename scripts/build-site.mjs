@@ -126,3 +126,9 @@ for(const language of ['', 'en/']){
  const target=language?'/en/products/':'/products/';
  writeFileSync(`${language}products/yakson/index.html`,`<!doctype html><html lang="${language?'en':'ko'}"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${target}"><title>SportiQue</title></head><body><a href="${target}">${language?'View products':'제품 보기'}</a></body></html>\n`);
 }
+
+// sitemap.xml: every public page in both languages. The 404 page and the institution portal (a sign-in entrance) stay out.
+const site='https://www.sportique.biz';
+const listed=pages.map(page=>page.path).filter(path=>path!=='/404.html'&&path!=='/institutions/');
+const entry=(path,prefix)=>` <url>\n  <loc>${site}${prefix}${path}</loc>\n  <xhtml:link rel="alternate" hreflang="ko" href="${site}${path}"/>\n  <xhtml:link rel="alternate" hreflang="en" href="${site}/en${path}"/>\n </url>\n`;
+writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${['','/en'].flatMap(prefix=>listed.map(path=>entry(path,prefix))).join('')}</urlset>\n`);

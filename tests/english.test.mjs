@@ -53,7 +53,7 @@ test('English contact retains Gmail, mail app, copy-address and onboarding actio
   const contact = read('en/contact/index.html'), main = mainOf(contact);
   const ways = [...main.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
   assert.equal(ways.length, 3);
-  for (const [index, [address, subject]] of [['hello@sportique.biz', 'SportiQue%20partnership%20inquiry'], ['support@sportique.biz', 'SportiQue%20product%20support']].entries()) {
+  for (const [index, [address, subject]] of [['hello@sportique.biz', '%5BWebsite%5D%20SportiQue%20partnership%20inquiry'], ['support@sportique.biz', '%5BWebsite%5D%20SportiQue%20product%20support']].entries()) {
     const way = ways[index];
     assert.ok(visibleText(way).includes(address), address);
     assert.ok(way.includes(`data-copy-email="${address}"`), address);

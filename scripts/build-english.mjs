@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { englishMail } from './site/mail.mjs';
 
 const copy = JSON.parse(readFileSync('scripts/english-copy.json', 'utf8'));
 // Copy added with the 2026-11-24 design: one flat {"한국어": "English"} file per piece in scripts/english-copy.d/.
@@ -25,7 +26,7 @@ function destination(value) {
   if (/^https:\/\/www\.sportique\.biz\//.test(value)) return value.replace('https://www.sportique.biz/', 'https://www.sportique.biz/en/');
   if (value === 'https://org.sportique.biz/workspace') return `${value}?lang=en`;
   if (/^https:\/\/(uniqdata|uniqlab)\.io\/?$/.test(value)) return `${value.replace(/\/$/, '')}/?lang=en`;
-  return value.replace('SportiQue%20협업%20문의', 'SportiQue%20partnership%20inquiry').replace('SportiQue%20제품%20이용%20문의', 'SportiQue%20product%20support');
+  return englishMail(value);
 }
 // Translate the Korean build, keeping its markup, media and interaction hooks intact.
 export function buildEnglish(paths) {

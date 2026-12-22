@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { esc } from './ui.mjs';
+import { subject } from './mail.mjs';
 
 export const routes = [['/', '홈'], ['/products/', '제품'], ['/about/', '회사'], ['/vision/', '비전'], ['/founder/', '대표'], ['/awards/', '이력'], ['/contact/', '문의']];
 const login = 'https://org.sportique.biz/workspace';
@@ -32,7 +33,7 @@ export function header(path) {
 
 export function footer() {
   const links = routes.slice(1).map(([url, name]) => `<a href="${url}">${name}</a>`).join('') + '<a href="/institutions/">기관 포털</a>';
-  return `<footer class="site-footer"><div class="wrap footer-top"><div class="footer-brand">${brand}<p>개인이 관리하는 건강기록,<br>활용도 직접 선택합니다.</p></div><nav class="footer-nav" aria-label="추가 정보">${links}</nav><a class="footer-mail" href="mailto:hello@sportique.biz">hello@sportique.biz</a></div><div class="wrap footer-bottom"><span>© 2026 SportiQue. All rights reserved.</span><button type="button" class="motion-toggle" data-motion-toggle>배경 움직임 멈추기</button></div></footer>`;
+  return `<footer class="site-footer"><div class="wrap footer-top"><div class="footer-brand">${brand}<p>개인이 관리하는 건강기록,<br>활용도 직접 선택합니다.</p></div><nav class="footer-nav" aria-label="추가 정보">${links}</nav><a class="footer-mail" href="mailto:hello@sportique.biz?subject=${subject('footer')}">hello@sportique.biz</a></div><div class="wrap footer-bottom"><span>© 2026 SportiQue. All rights reserved.</span><button type="button" class="motion-toggle" data-motion-toggle>배경 움직임 멈추기</button></div></footer>`;
 }
 
 export function page({ path, title, description, body, lang = 'ko' }) {

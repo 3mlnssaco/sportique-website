@@ -175,7 +175,7 @@ test('every public page uses the same frame, one cache key for its shared files,
     // Footer: routes, the contact address and the switch that stops the background motion.
     const footer = block(page, '<footer');
     for (const route of ['products/', 'about/', 'vision/', 'founder/', 'awards/', 'contact/', 'institutions/']) assert.ok(footer.includes(`href="/${prefix}${route}"`), `${file} footer ${route}`);
-    assert.ok(footer.includes('href="mailto:hello@sportique.biz">hello@sportique.biz</a>'), file);
+    assert.ok(footer.includes(`href="mailto:hello@sportique.biz?subject=${prefix ? '%5BWebsite%5D%20SportiQue%20inquiry' : '%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20%EC%8A%A4%ED%8F%AC%ED%8B%B0%ED%81%90%20%EB%AC%B8%EC%9D%98'}">hello@sportique.biz</a>`), file);
     assert.match(footer, /<button type="button"[^>]*\sdata-motion-toggle>[^<]+<\/button>/, file);
     assert.equal(count(page, /data-motion-toggle/g), 1, file);
     assert.ok(page.includes(`href="https://org.sportique.biz/workspace${prefix ? '?lang=en' : ''}"`), file);
@@ -392,7 +392,7 @@ test('contact page shows every action without a disclosure and keeps institution
   assert.equal(count(main, /data-copy-email=/g), 3);
   assert.match(main, /<script type="module" src="\/assets\/page-contact-20261124\.js\?v=[0-9a-f]{12}"><\/script>/);
   assert.ok(read('assets/page-contact-20261124.js').includes('navigator.clipboard.writeText'));
-  assert.ok(contact.includes('mailto:hello@sportique.biz">hello@sportique.biz</a>'));
+  assert.ok(contact.includes('mailto:hello@sportique.biz?subject=%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20%EC%8A%A4%ED%8F%AC%ED%8B%B0%ED%81%90%20%EB%AC%B8%EC%9D%98">hello@sportique.biz</a>'));
 });
 
 test('awards swap the Mongolia visit and incorporation cards while preserving their dates', () => {
